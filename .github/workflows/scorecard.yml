@@ -12,7 +12,8 @@ on:
   workflow_dispatch:
 
 # Publishing the results requires read-only permissions at this level.
-permissions: read-all
+permissions:
+  contents: read
 
 jobs:
   analysis:
@@ -23,6 +24,9 @@ jobs:
       security-events: write
       # prove to the Scorecard API that the results come from this workflow
       id-token: write
+      # read the code and the workflow runs it checks
+      contents: read
+      actions: read
     steps:
       - name: Prepare repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
