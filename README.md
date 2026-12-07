@@ -8,6 +8,8 @@
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=HamsterProjekt_hamster&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=HamsterProjekt_hamster)
 [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=HamsterProjekt_hamster&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=HamsterProjekt_hamster)
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=HamsterProjekt_hamster&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=HamsterProjekt_hamster)
+[![CodeQL](https://github.com/HamsterProjekt/hamster/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/HamsterProjekt/hamster/actions/workflows/github-code-scanning/codeql)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/HamsterProjekt/hamster/badge)](https://scorecard.dev/viewer/?uri=github.com/HamsterProjekt/hamster)
 
 This is the [HamsterProjekt](https://github.com/HamsterProjekt) fork of
 [Project Hamster](https://github.com/projecthamster/hamster), the time
@@ -39,6 +41,57 @@ GNOME shell extension, do not see the fork's service.
 
 To install the fork, see [INSTALL.md](INSTALL.md). The packages named
 further down are those of upstream Hamster, without the Markdown backend.
+
+## Screenshots
+
+Hamster's GTK windows, with sample data: the overview, and the window for
+adding an activity.
+
+![The overview: today's activities with their times, tags and descriptions, and the total per category](docs/screenshots/overview.png)
+
+![Adding an activity: a timeline of the day, the command line, and fields for the start, end, category, activity and tags](docs/screenshots/add.png)
+
+The Plasma widget and the Qt Quick windows are shown in
+[hamster-kde](https://github.com/HamsterProjekt/hamster-kde#screenshots).
+
+## Security
+
+Please report vulnerabilities privately, as [SECURITY.md](SECURITY.md) says,
+not in public issues.
+
+These checks run on every pull request and on `main`; the badges at the
+top show their current state.
+
+| Check | What it looks at | Results |
+|---|---|---|
+| [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=HamsterProjekt_hamster) | bugs, vulnerabilities, security hotspots, coverage, duplication | public |
+| CodeQL, GitHub code scanning (extended queries) | Python, GitHub Actions workflows | [code scanning](https://github.com/HamsterProjekt/hamster/security/code-scanning) (maintainers) |
+| [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/HamsterProjekt/hamster) | how the repository is run: branch protection, pinned actions, token permissions, reviews | public; findings also in code scanning |
+| Dependabot | known vulnerabilities in dependencies, and update pull requests for them | [Dependabot alerts](https://github.com/HamsterProjekt/hamster/security/dependabot) (maintainers) |
+| Secret scanning, with push protection | credentials committed by mistake; pushes that contain one are refused | maintainers |
+| DCO | a `Signed-off-by:` line on every commit | each pull request |
+
+Every action in the workflows is pinned to a commit, and the workflows get a
+read-only token unless a job needs more.
+
+### Scan results, 7 December 2026
+
+SonarQube Cloud, whole code base:
+
+| Quality gate | Lines | Bugs | Vulnerabilities | Hotspots | Code smells | Coverage | Duplication |
+|---|---|---|---|---|---|---|---|
+| Passed | 19,862 | 1 | 2 | 0 | 0 | 27.6 % | 0.2 % |
+
+Open findings of all scanners. Dependabot and secret scanning have none.
+
+| Scanner | Severity | Where | What |
+|---|---|---|---|
+| SonarQube Cloud | major | `.github/workflows/testing.yml` | `pip install flake8`: version not pinned, may run a setup script. Fixed: pinned, wheels only |
+| SonarQube Cloud | major (bug) | `data/report_template.html` | a table without `<th>` headers |
+| CodeQL | medium | `.github/workflows/testing.yml` (3) | no `permissions:` for the token. Fixed: read-only |
+| CodeQL | high | `waf`, `waflib/` (8) | file permissions, regular expressions, tar extraction in the bundled waf build tool; reported to waf, not changed here |
+
+These are a snapshot; the badges and the linked pages are current.
 
 ## Choosing the storage: SQLite or Markdown
 
