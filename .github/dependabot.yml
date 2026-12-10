@@ -1,6 +1,5 @@
 # Dependabot keeps the GitHub Actions of the workflows up to date, in one
-# pull request a week. It can't update the Flatpak manifest, whose modules
-# are updated by hand.
+# pull request a week.
 version: 2
 updates:
   - package-ecosystem: github-actions

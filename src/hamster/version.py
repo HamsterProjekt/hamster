@@ -19,7 +19,7 @@ def get_uninstalled_version():
     if rc == 0:
         import re
         # Strip the prefix of the git tags: "v" on releases, "flatpak-"
-        # on the Flatpak builds that CI publishes
+        # on the Flatpak builds that CI published until November 2026
         return re.sub(r'^(v|flatpak-)', '', output.strip())
     else:
         from pathlib import Path

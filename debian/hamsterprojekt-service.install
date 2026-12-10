@@ -1,0 +1,6 @@
+usr/lib/python3/dist-packages/hamster
+usr/libexec/hamster/hamster-service
+usr/bin/hamster-mcp
+usr/share/glib-2.0/schemas
+usr/share/hamster/hamster.db
+usr/share/locale

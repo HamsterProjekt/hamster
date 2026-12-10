@@ -16,6 +16,8 @@ out = 'build'
 
 def options(ctx):
     ctx.load('gnu_dirs')
+    # --pythondir, --nopyc, --nopyo (for packagers)
+    ctx.load('python')
 
     # the waf default value is /usr/local, which causes issues (e.g. #309)
     # ctx.parser.set_defaults(prefix='/usr') did not update the help string,

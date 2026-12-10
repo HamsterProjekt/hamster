@@ -1,0 +1,11 @@
+usr/bin/hamster
+usr/libexec/hamster/hamster-windows-service
+usr/share/applications
+usr/share/bash-completion
+usr/share/dbus-1/services
+usr/share/hamster/*.ui
+usr/share/hamster/report_template.html
+usr/share/hamster/art
+usr/share/help
+usr/share/icons
+usr/share/metainfo

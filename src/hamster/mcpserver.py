@@ -14,7 +14,7 @@ the command line and the windows do, so it works with either storage
 
 Transport: stdio, newline delimited JSON-RPC 2.0, as in the MCP
 specification. It is implemented here, on the standard library only,
-so that no extra dependency is needed by distributions or the Flatpak.
+so that no extra dependency is needed by distributions or the packages.
 """
 
 

@@ -4,14 +4,13 @@ This fork adds a Markdown storage backend and a service that runs without
 GTK (see the [README](README.md)), and has its own D-Bus, settings and
 application names (`io.github.HamsterProjekt.Hamster`). The packages of the distributions, the
 snap and the Flatpak on Flathub are the upstream Hamster: they do not have
-the Markdown backend. To get it, install from this repository in one of
-these ways:
+the Markdown backend. To get it, install the fork in one of these ways:
 
 | Way | What you get | Root needed |
 |---|---|---|
 | [With hamster-kde](#with-hamster-kde) (recommended) | The service with the Markdown storage, the Plasma widget and the Qt windows | Only for the packages |
 | [The service only, for your user](#the-service-only-for-your-user) | The service with the Markdown storage, for clients of the fork such as hamster-kde | Only for the packages |
-| [As a Flatpak](#as-a-flatpak) | All of Hamster with its GTK windows, in a sandbox; SQLite | No |
+| [From the apt repository](#from-the-apt-repository) | All of Hamster with its GTK windows, as Debian packages that `apt upgrade` keeps up to date; SQLite unless you switch | Yes |
 | [System-wide with waf](#system-wide-with-waf) | All of Hamster with its GTK windows, installed like upstream; SQLite unless you switch | Yes |
 
 Before any of them, [stop a Hamster that is running](#stop-a-running-hamster).
@@ -217,36 +216,66 @@ with its GTK windows and the `hamster` command. The service it installs uses the
 To uninstall: `sudo python3 ./waf uninstall` from the same checkout, and
 remove the service file of step 3 if you made it.
 
-The build with waf was not tried on Python 3.12 or newer for this fork.
-If `configure` fails there, use one of the two other ways; they do not
-need waf.
+The Debian packages are built with waf too, on the Python of Ubuntu 24.04;
+if `configure` fails on yours, use the apt repository instead.
 
-## As a Flatpak
+## From the apt repository
 
-The Flatpak `io.github.HamsterProjekt.Hamster` has the service and the GTK
-windows, with the SQLite storage. Every merge to `main` publishes a new
-one as a release on GitHub. To install the latest:
+HamsterProjekt's apt repository has the fork as Debian packages, for
+Debian, Ubuntu and their derivatives (they were tried on Ubuntu 26.04). Every
+merge to `main` publishes new ones, and `apt upgrade` installs them:
+
+| Package | What it has |
+|---|---|
+| `hamsterprojekt` | The GTK windows and the `hamster` command; D-Bus starts the service with SQLite |
+| `hamsterprojekt-service` | The service, its storage and `hamster-mcp`, without GTK; the others depend on it |
+| `hamsterprojekt-kde` | The Qt windows, from [hamster-kde](https://github.com/HamsterProjekt/hamster-kde); D-Bus starts the service with Markdown |
+| `hamsterprojekt-plasma-widget` | The Plasma panel widget, from [hamster-kde](https://github.com/HamsterProjekt/hamster-kde); works with either of the two above |
+
+`hamsterprojekt` and `hamsterprojekt-kde` start the same service, so only one
+of them can be installed. Both replace the distribution's
+`hamster-time-tracker`.
+
+Add the repository and its signing key once, with the package
+`hamsterprojekt-keyring`:
 
 ```bash
-wget https://github.com/HamsterProjekt/hamster/releases/latest/download/hamster.flatpak
+wget https://hamsterprojekt.github.io/apt/hamsterprojekt-keyring.deb
 ```
 
 ```bash
-flatpak install --user hamster.flatpak
+sudo apt install ./hamsterprojekt-keyring.deb
 ```
 
 ```bash
-flatpak run io.github.HamsterProjekt.Hamster
+sudo apt update
 ```
 
-The runtime comes from Flathub. To build it yourself from the checkout
-instead, with `flatpak-builder` installed: `flatpak/build.sh` (see
-`flatpak/build.sh --help`). To uninstall:
-`flatpak uninstall io.github.HamsterProjekt.Hamster`; your data in
-`~/.var/app/io.github.HamsterProjekt.Hamster` stays.
+It installs the key as `/usr/share/keyrings/hamsterprojekt-archive-keyring.gpg`
+and the apt source as `/etc/apt/sources.list.d/hamsterprojekt.sources`, and
+apt keeps both up to date. The key's fingerprint is
+`62EECC7973C692CD64C93460A0DD7E899F48E897`. The
+[install guide](https://hamsterprojekt.github.io/install.html#repository)
+also shows how to set it up by hand.
 
-For the KDE windows and the Markdown storage, use the Flatpak of
-[hamster-kde](https://github.com/HamsterProjekt/hamster-kde) instead.
+Then install Hamster with its GTK windows:
+
+```bash
+sudo apt install hamsterprojekt
+```
+
+To uninstall: `sudo apt remove hamsterprojekt hamsterprojekt-service`; your
+data in `~/.local/share/hamster` stays. To stop using the repository, also
+`sudo apt remove hamsterprojekt-keyring`.
+
+The packages are built from the checkout with `debian/build.sh` (see
+`debian/build.sh --help`; `--podman ubuntu:26.04` builds without installing
+the build dependencies). Each GitHub release has them as well, for a
+computer without the repository:
+
+```bash
+sudo apt install ./hamsterprojekt_*_all.deb ./hamsterprojekt-service_*_all.deb
+```
 
 ## Switching between SQLite and Markdown
 
@@ -267,6 +296,15 @@ experimenting.
 
 or, with the system-wide installation, delete the file altogether: the
 installed service file then applies, and it uses SQLite.
+
+With the Debian packages, the installed service file is
+`/usr/share/dbus-1/services/io.github.HamsterProjekt.Hamster.service`
+(SQLite with `hamsterprojekt`, Markdown with `hamsterprojekt-kde`). To
+switch, do not edit it, as an upgrade would undo that: make the file in
+`~/.local/share/dbus-1/services` above, which comes first, with
+`/usr/libexec/hamster/hamster-service` as the program:
+
+    Exec=/usr/bin/env HAMSTER_STORAGE=markdown /usr/libexec/hamster/hamster-service
 
 **To use Markdown**, put it back:
 

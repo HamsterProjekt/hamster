@@ -15,6 +15,12 @@ HamsterProjekt fork:
   returns `("markdown", folder)` or `("sqlite", database file)`. A client
   can check with it that the service answering is the one it expects, when
   another installation of Hamster (another Flatpak, say) may own the name.
+* Debian packages instead of the Flatpak: `hamsterprojekt` (GTK windows)
+  and `hamsterprojekt-service` (the service without GTK), built with
+  `debian/build.sh` and published on every merge to `main` in
+  HamsterProjekt's apt repository, https://hamsterprojekt.github.io/apt,
+  so that `apt upgrade` keeps them up to date. The Flatpak and its
+  manifest are gone.
 
 
 ## Changes in 3.0.3 (2023-11-19)
