@@ -236,23 +236,27 @@ merge to `main` publishes new ones, and `apt upgrade` installs them:
 of them can be installed. Both replace the distribution's
 `hamster-time-tracker`.
 
-Add the repository and its signing key once:
+Add the repository and its signing key once, with the package
+`hamsterprojekt-keyring`:
 
 ```bash
-sudo install -d /etc/apt/keyrings
+wget https://hamsterprojekt.github.io/apt/hamsterprojekt-keyring.deb
 ```
 
 ```bash
-sudo curl -fsSLo /etc/apt/keyrings/hamsterprojekt.asc https://hamsterprojekt.github.io/apt/hamsterprojekt.asc
-```
-
-```bash
-sudo curl -fsSLo /etc/apt/sources.list.d/hamsterprojekt.sources https://hamsterprojekt.github.io/apt/hamsterprojekt.sources
+sudo apt install ./hamsterprojekt-keyring.deb
 ```
 
 ```bash
 sudo apt update
 ```
+
+It installs the key as `/usr/share/keyrings/hamsterprojekt-archive-keyring.gpg`
+and the apt source as `/etc/apt/sources.list.d/hamsterprojekt.sources`, and
+apt keeps both up to date. The key's fingerprint is
+`62EECC7973C692CD64C93460A0DD7E899F48E897`. The
+[install guide](https://hamsterprojekt.github.io/install.html#repository)
+also shows how to set it up by hand.
 
 Then install Hamster with its GTK windows:
 
@@ -262,7 +266,7 @@ sudo apt install hamsterprojekt
 
 To uninstall: `sudo apt remove hamsterprojekt hamsterprojekt-service`; your
 data in `~/.local/share/hamster` stays. To stop using the repository, also
-remove the two files above.
+`sudo apt remove hamsterprojekt-keyring`.
 
 The packages are built from the checkout with `debian/build.sh` (see
 `debian/build.sh --help`; `--podman ubuntu:26.04` builds without installing
