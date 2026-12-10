@@ -1,7 +1,7 @@
 # Hamster - Time Tracker, with a Markdown backend for KDE
 
 [![Testing](https://github.com/HamsterProjekt/hamster/actions/workflows/testing.yml/badge.svg?branch=main)](https://github.com/HamsterProjekt/hamster/actions/workflows/testing.yml?query=branch%3Amain)
-[![Flatpak](https://github.com/HamsterProjekt/hamster/actions/workflows/flatpak.yml/badge.svg?branch=main)](https://github.com/HamsterProjekt/hamster/actions/workflows/flatpak.yml?query=branch%3Amain)
+[![Debian packages](https://github.com/HamsterProjekt/hamster/actions/workflows/deb.yml/badge.svg?branch=main)](https://github.com/HamsterProjekt/hamster/actions/workflows/deb.yml?query=branch%3Amain)
 [![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=HamsterProjekt_hamster&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=HamsterProjekt_hamster)
 [![AI Code Assurance](https://sonarcloud.io/api/project_badges/ai_code_assurance?project=HamsterProjekt_hamster)](https://sonarcloud.io/summary/new_code?id=HamsterProjekt_hamster)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=HamsterProjekt_hamster&metric=coverage)](https://sonarcloud.io/summary/new_code?id=HamsterProjekt_hamster)
@@ -210,8 +210,7 @@ or in the `mcpServers` of a JSON configuration (Claude Desktop and others):
 ```
 
 From the sources, use `python3 /path/to/hamster/src/hamster-mcp.py` as the
-command, and with the Flatpak
-`flatpak run --command=hamster-mcp io.github.HamsterProjekt.Hamster`.
+command; installed (the Debian packages, or waf), `hamster-mcp`.
 `--log DEBUG` logs to stderr. With the Markdown storage, fact ids change
 when the service restarts, so list the facts again rather than reusing old
 ids.
@@ -281,6 +280,10 @@ pkill -ef hamster
 ### Install from packages
 
 ##### Debian and Ubuntu
+
+The fork, with the Markdown storage, is in HamsterProjekt's own apt
+repository: see [INSTALL.md](INSTALL.md#from-the-apt-repository). The
+distributions' package below is upstream's.
 
 Package status Debian: https://tracker.debian.org/pkg/hamster-time-tracker
 Package status Ubuntu: https://launchpad.net/ubuntu/+source/hamster-time-tracker
@@ -411,42 +414,22 @@ as discussed [here](https://github.com/projecthamster/hamster/pull/421#issuecomm
 
 Now restart your panels/docks and you should be able to add Hamster!
 
-##### Flatpak
+##### Debian packages
 
-Alternatively, you can build a sandboxed [flatpak](https://www.flatpak.org/)
-yourself. It needs `flatpak-builder`; the GNOME SDK is downloaded from
-Flathub on the first build. Execute:
-
-```bash
-flatpak/build.sh
-```
-
-This builds in ``~/.cache/hamster-flatpak`` and installs the flatpak for your
-user. `flatpak/build.sh --bundle` also writes `hamster.flatpak`, a single
-file to install on another computer; `flatpak/build.sh --help` lists the
-options.
-
-Every merge to `main` also builds the flatpak on GitHub and publishes it as a
-release. The latest one installs with:
+The fork's Debian packages are in HamsterProjekt's apt repository, which
+keeps them up to date; [INSTALL.md](INSTALL.md#from-the-apt-repository) says
+how to add it. To build them yourself from the checkout:
 
 ```bash
-wget https://github.com/HamsterProjekt/hamster/releases/latest/download/hamster.flatpak
-flatpak install --user hamster.flatpak
+debian/build.sh
 ```
 
-The same bundle is also published under the repository's
-[Packages](https://github.com/HamsterProjekt/hamster/pkgs/container/hamster-flatpak),
-as `ghcr.io/hamsterprojekt/hamster-flatpak`, tagged `latest` and with each
-release's version. Fetch it with [oras](https://oras.land/):
-
-```bash
-oras pull ghcr.io/hamsterprojekt/hamster-flatpak:latest
-flatpak install --user hamster.flatpak
-```
-
-The flatpak built from this repository is `io.github.HamsterProjekt.Hamster`.
-The commands below that name `org.gnome.Hamster` are for upstream's
-Flathub package; use the fork's id instead for the one you built.
+This writes `hamsterprojekt` (the GTK windows) and `hamsterprojekt-service`
+(the service, without GTK) into `dist/`. It needs `dpkg-dev`, `debhelper`,
+`dh-python`, `gettext`, `intltool` and `itstool`; with
+`debian/build.sh --podman ubuntu:26.04` it builds in a container instead.
+`debian/build.sh --help` lists the options. Every merge to `main` also builds
+them on GitHub and publishes them as a release.
 
 #### Uninstall
 
@@ -509,14 +492,6 @@ run:
     python3 -m unittest tests.test_stuff
     python3 -m unittest tests.test_stuff.TestFactParsing
     python3 -m unittest tests.test_stuff.TestFactParsing.test_plain_name
-
-##### Flatpak
-
-To run the tests inside the flatpak, use:
-
-```bash
-flatpak/build.sh --test
-```
 
 #### Migrating
 

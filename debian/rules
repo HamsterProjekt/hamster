@@ -1,0 +1,33 @@
+#!/usr/bin/make -f
+# Builds with waf, as upstream; the files are split between the packages
+# by the *.install files. debian/build.sh sets the version.
+
+%:
+	dh $@ --with python3
+
+override_dh_auto_configure:
+	python3 ./waf configure --prefix=/usr \
+		--pythondir=/usr/lib/python3/dist-packages \
+		--nopyc --nopyo --skip-gsettings --skip-icon-cache-update
+
+override_dh_auto_build:
+	python3 ./waf build
+
+override_dh_auto_install:
+	python3 ./waf install --destdir=$(CURDIR)/debian/tmp
+	# with --skip-gsettings waf leaves the schema out; the package's trigger
+	# compiles it
+	install -Dm644 data/io.github.HamsterProjekt.Hamster.gschema.xml \
+		-t debian/tmp/usr/share/glib-2.0/schemas
+	# bash-completion looks the completion up by the command's name
+	mv debian/tmp/usr/share/bash-completion/completions/hamster.bash \
+		debian/tmp/usr/share/bash-completion/completions/hamster
+
+override_dh_auto_test:
+	# the tests need a session bus and the installed schema; CI runs them
+	# with waf (.github/workflows/testing.yml)
+
+override_dh_auto_clean:
+	-python3 ./waf distclean
+	rm -rf build .lock-waf* .waf3-* src/hamster/defs.py
+	find . -name __pycache__ -prune -exec rm -rf {} +

@@ -13,7 +13,7 @@ Please include:
 
 - what the problem is, and what an attacker could do with it
 - the steps to reproduce it, or a proof of concept
-- the version (the Flatpak release, or the commit) and how you installed it
+- the version (of the Debian package, or the commit) and how you installed it
 
 We will reply within a week, and keep you informed until it is fixed. Unless
 you prefer otherwise, we credit you in the advisory.
@@ -30,7 +30,7 @@ This policy covers the code in this repository, for example:
 - the Hamster service and its D-Bus interface (`io.github.HamsterProjekt.*`)
 - the storage backends: the SQLite database and the Markdown files
 - the HTML, TSV, XML and iCal reports
-- the Flatpak and the GitHub Actions workflows
+- the Debian packages, the apt repository and the GitHub Actions workflows
 
 Report problems in other projects to them:
 
